@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a472a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="何待ち">
+    <title>清一色 何待ち練習</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+</head>
+<body>
+    <div class="container">
+        <h1>清一色 何待ち練習</h1>
+
+        <!-- モード選択画面 -->
+        <div id="mode-select">
+            <p class="description">モードを選んでください</p>
+            <div class="mode-buttons">
+                <button class="mode-btn" id="mode-practice">
+                    <span class="mode-icon">📖</span>
+                    <span class="mode-title">練習モード</span>
+                    <span class="mode-desc">時間制限なし・じっくり練習</span>
+                </button>
+                <button class="mode-btn" id="mode-challenge">
+                    <span class="mode-icon">⏱️</span>
+                    <span class="mode-title">チャレンジモード</span>
+                    <span class="mode-desc">60秒で何問正解できるか挑戦</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 理牌選択画面 -->
+        <div id="sort-select" style="display:none;">
+            <p class="description">手牌の表示形式を選んでください</p>
+            <div class="mode-buttons">
+                <button class="mode-btn" id="sort-normal">
+                    <span class="mode-icon">🀄</span>
+                    <span class="mode-title">通常</span>
+                    <span class="mode-desc">牌が整理された状態で表示</span>
+                </button>
+                <button class="mode-btn mode-btn-oni" id="sort-oni">
+                    <span class="mode-icon">👹</span>
+                    <span class="mode-title">鬼（理牌なし）</span>
+                    <span class="mode-desc">牌がバラバラで表示</span>
+                </button>
+            </div>
+            <div class="actions" style="margin-top: 16px;">
+                <button id="back-to-mode-btn" class="btn btn-back">戻る</button>
+            </div>
+        </div>
+
+        <!-- ゲーム画面 -->
+        <div id="game-area" style="display:none;">
+            <p class="description" id="game-description">テンパイ手牌の待ち牌をすべて選んでください</p>
+
+            <!-- チャレンジモード用タイマー -->
+            <div id="timer-bar" style="display:none;">
+                <div class="timer-container">
+                    <div class="timer-fill" id="timer-fill"></div>
+                </div>
+                <div class="timer-info">
+                    <div class="timer-text">
+                        <span id="timer-display">60</span>秒
+                    </div>
+                    <div id="lives-display" class="lives-display">
+                        <span class="life">❤️</span><span class="life">❤️</span><span class="life">❤️</span>
+                    </div>
+                    <div id="combo-display" class="combo-display"></div>
+                </div>
+            </div>
+
+            <div id="hand-display"></div>
+
+            <div class="answer-section">
+                <p class="label">待ち牌を選択:</p>
+                <div id="answer-buttons"></div>
+            </div>
+
+            <div class="actions">
+                <button id="submit-btn" class="btn btn-primary">回答する</button>
+                <button id="next-btn" class="btn btn-secondary" style="display:none;">次の問題</button>
+            </div>
+
+            <div id="result" class="result" style="display:none;"></div>
+
+            <div class="stats">
+                <span>正解: <span id="correct-count">0</span></span>
+                <span>不正解: <span id="wrong-count">0</span></span>
+                <span>正答率: <span id="accuracy">0</span>%</span>
+            </div>
+
+            <div class="actions" style="margin-top: 12px;">
+                <button id="back-btn" class="btn btn-back">モード選択に戻る</button>
+            </div>
+        </div>
+
+        <!-- チャレンジモード結果画面 -->
+        <div id="challenge-result" style="display:none;">
+            <div class="challenge-result-content">
+                <h2 id="result-title">⏱️ タイムアップ！</h2>
+
+                <!-- 最後の問題表示エリア（ライフ0時） -->
+                <div id="final-question" style="display:none;">
+                    <p class="final-question-label">最後の問題:</p>
+                    <div id="final-hand-display" class="final-hand-display"></div>
+                    <div id="final-answer-display" class="final-answer-display"></div>
+                </div>
+
+                <div class="challenge-score">
+                    <div class="score-item">
+                        <span class="score-label">正解数</span>
+                        <span class="score-value" id="final-correct">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">不正解数</span>
+                        <span class="score-value" id="final-wrong">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">正答率</span>
+                        <span class="score-value" id="final-accuracy">0%</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">最大コンボ</span>
+                        <span class="score-value" id="final-combo">0</span>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button id="retry-btn" class="btn btn-primary">もう一度挑戦</button>
+                    <button id="back-from-result-btn" class="btn btn-back">モード選択に戻る</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="mahjong.js"></script>
+    <script src="tiles.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Service Worker 登録
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./service-worker.js')
+                .then(() => console.log('Service Worker registered'))
+                .catch((err) => console.log('SW registration failed:', err));
+        }
+    </script>
+</body>
+</html>
